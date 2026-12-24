@@ -1,12 +1,5 @@
 [
   {
-    "source": "Increase Cycle Time - Der JobRad®-Development-Podcast",
-    "coauthor": "Urs Lange",
-    "link": "https://jobrad-increase-cycle-time.podigee.io/",
-    "title": "10+ episodes of the podcast showcasing JobRad as a software development company",
-    "featured": true
-  },
-  {
     "source": "Papperlapapp - Spaß mit Klammern (Fun with brackets)",
     "coauthor": "Stefan Spittank",
     "link": "https://papperlapapp.dev",
@@ -19,6 +12,21 @@
     "link": "https://autoweird.fm",
     "title": "Over 100 episodes of the developer focussed podcast",
     "featured": true
+  },
+  {
+    "date": "2026-06-30T00:00:00Z",
+    "source": "Increase Cycle Time - Der JobRad®-Development-Podcast",
+    "coauthor": "Urs Lange",
+    "link": "https://jobrad-increase-cycle-time.podigee.io/",
+    "title": "11 episodes of the podcast showcasing JobRad as a software development company",
+    "featured": true
+  },
+  {
+    "date": "2026-06-16T00:00:00Z",
+    "source": "EnterJS 2026, Mannheim | tech&talk, Köln",
+    "coauthor": "Stefan Spittank",
+    "title": "Event Storming Speed Run – 45 Minuten, keine Folien, nur Sticky Notes!",
+    "link": "https://enterjs.de/2026/lecture.php?id=86466&source=0"
   },
   {
     "date": "2025-05-07T00:00:00Z",
