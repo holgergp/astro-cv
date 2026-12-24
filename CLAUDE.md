@@ -16,9 +16,9 @@ npm run typecheck        # astro check + tsc --noEmit
 npm run preview          # Preview production build locally
 
 # Code Quality
-npm run format           # Format code with Prettier
+npm run format           # Format code with oxfmt
 npm run format:check     # Check code formatting
-npm run lint             # Run ESLint
+npm run lint             # Run astro check (fails on hints) and oxlint
 
 # Testing
 npm run test:e2e                     # Run Playwright E2E tests (screenshot comparisons skipped locally)
@@ -103,17 +103,19 @@ Visual regression testing uses Playwright's `toHaveScreenshot()` in `tests/pages
 - Install new packages with `npm install --save-exact` (or `-E`).
 - Node.js is pinned in `.nvmrc` (currently 26.15.1); Netlify and the GitHub workflows read it. The production build on statichost.eu does not: it uses the Docker image in `statichost.yml`, so keep both on the same major version.
 - Some tools (e.g. `@tailwindcss/upgrade`, `astro add`) write caret ranges, so check `package.json` afterwards and pin them.
-- Prettier plugins are loaded only via `plugins` in `.prettierrc`. Don't pass `--plugin=...` on the command line: it replaces that list, which silently disabled `prettier-plugin-tailwindcss` (class sorting) until 2026-10.
-- `astroCompressHTML: true` in `.prettierrc` must match `compressHTML: true` in `astro.config.ts`. Without it, `prettier-plugin-astro` 1.x formats for Astro's `"jsx"` default and changes the whitespace in the generated HTML.
-- `prettier-plugin-tailwindcss` 0.8.x once corrupted `.astro` files (replaced them with `<object></object>`) with prettier 3.6; with prettier 3.9.10 it formats identically to 0.7.4. Still dry-run prettier on a copy after bumping prettier or its plugins, since the lint-staged hook runs `prettier --write`.
+- oxfmt is pre-1.0, so any bump can change its output. After bumping it, run `npm run format` and commit the reformatting separately (add its hash to `.git-blame-ignore-revs`).
+- oxfmt formats `.astro` files and sorts Tailwind classes natively, without plugins. `astro.compressHTML: "html"` in `.oxfmtrc.json` must match `compressHTML: true` in `astro.config.ts`; oxfmt's `"jsx"` default changes the whitespace in the generated HTML.
+- Which files oxfmt covers is set only by `ignorePatterns` in `.oxfmtrc.json` (an allowlist). Don't add a `.prettierignore`: oxfmt reads it too, and a `/*` line there excludes everything, even with `!` exceptions.
 
 ## Git Workflow
 
 - Uses Husky for git hooks
-- Lint-staged runs Prettier on staged files before commit
+- Lint-staged runs oxfmt on all staged files before commit; `--no-error-on-unmatched-pattern` keeps commits with only unsupported or ignored files from failing
 - Commitizen configured for conventional commits (use `npm run cz`)
 - Main branch: `main`
 - **Branch protection on `main`**: changes go through PRs; the `build`, `lint` and `format` jobs of `.github/workflows/ci.yml` are required status checks. Run `npm run build`, `npm run lint` and `npm run format:check` locally before pushing.
-- ESLint uses the flat config in `eslint.config.mjs` (lints `.js`/`.mjs` and `.astro` files).
+- **Linting** (`npm run lint`) has two parts:
+  - `oxlint` (`.oxlintrc.json`) lints `.ts` files and the frontmatter and scripts of `.astro` files. Type-aware rules such as `no-floating-promises` (missing `await`) need `oxlint-tsgolint` and only work in `.ts` files, not in `.astro` files. Warnings fail too (`denyWarnings`).
+  - `astro check --minimumFailingSeverity hint` covers what oxlint can't see in `.astro` files: unused variables and imports, and undefined names in templates. It is not part of `typecheck`, so a new hint (e.g. a deprecation) can't break the production build.
 - **Production deployment**: Deploys to statichost.eu via Github webhooks on push/merge to main (hosting in Europe). Image, build command and output directory are set in `statichost.yml`; the statichost build log prints the image, command and commit it used
 - **Preview deployments**: Netlify is still used for PR preview deployments

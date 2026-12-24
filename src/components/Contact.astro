@@ -15,7 +15,9 @@ const frontpageData = await getEntry("frontpage", "frontpage");
       {frontpageData?.data.title}
     </p>
     <div class="flex w-2/3 min-w-16 flex-wrap gap-x-1 gap-y-2">
-      {frontpageData?.data.tags.map(t => <Pill>{t}</Pill>)}
+      {frontpageData?.data.tags.map(t => (
+        <Pill>{t}</Pill>
+      ))}
     </div>
     <p class="text-l max-w-md items-center font-mono text-pretty italic">
       <Address
