@@ -1,0 +1,5 @@
+# Production build on statichost.eu
+# Docker image to build in; keep the major version in sync with .nvmrc
+image: node:26
+command: npm ci && npm run build
+public: dist
