@@ -15,20 +15,24 @@ const projects = projectCollection.flatMap(c => c.data);
     different clients. Maybe you are interested in a more finegrained breakdown.
   </p>
   <ul class="">
-    {projects.map(p => <li class="md:grid-cols-2 grid grid-cols-1 pt-2 pb-1">
-      <div class="mt-0 font-semibold">
-        <FromYearToYear dateTimeFrom={p.from} dateTimeTo={p.to} />
-      </div>
-      <div>For <span class="font-semibold">{p.forCompany}</span></div>
-      <div class="italic">{p.branch}</div>
-      <div>As <span class="font-semibold">{p.roles.join(", ")}</span></div>
-      <div class="pb-1 italic">{p.description}</div>
-      <div class="mb-0 flex flex-wrap gap-x-1">
-        <div class="mt-1 mb-0 flex flex-wrap gap-x-1 gap-y-2">
-          {p.buzzwords.map(b => <Pill>{b}</Pill>)}
+    {projects.map(p => (
+      <li class="md:grid-cols-2 grid grid-cols-1 pt-2 pb-1">
+        <div class="mt-0 font-semibold">
+          <FromYearToYear dateTimeFrom={p.from} dateTimeTo={p.to} />
         </div>
-      </div>
-    </li>)}
+        <div>For <span class="font-semibold">{p.forCompany}</span></div>
+        <div class="italic">{p.branch}</div>
+        <div>As <span class="font-semibold">{p.roles.join(", ")}</span></div>
+        <div class="pb-1 italic">{p.description}</div>
+        <div class="mb-0 flex flex-wrap gap-x-1">
+          <div class="mt-1 mb-0 flex flex-wrap gap-x-1 gap-y-2">
+            {p.buzzwords.map(b => (
+              <Pill>{b}</Pill>
+            ))}
+          </div>
+        </div>
+      </li>
+    ))}
   </ul>
 
   <style></style>
