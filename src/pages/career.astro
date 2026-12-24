@@ -11,27 +11,23 @@ const career = careerCollection.flatMap(c => c.data);
 <PageLayout frontmatter={{ title: "Career", activeNav: "career" }}>
   <p>The various stages I've been at thus far. I enjoyed all of them!</p>
   <ul class="space-y-4!">
-    {
-      career.map(c => (
-        <li
-          class={`md:grid-cols-2 grid grid-cols-1 rounded-lg border-l-4 px-3 pt-2 pb-2 ${!c.to ? "border-skin-accent bg-skin-card-muted/20 shadow-xs" : "border-transparent"}`}
-        >
-          <div class="mt-0 font-semibold">
-            <FromYearToYear dateTimeFrom={c.from} dateTimeTo={c.to} />
-          </div>
-          <div class="mb-0 flex flex-wrap gap-x-1">
-            <span>{c.role}</span>
-            <span>@</span>
-            <span class="font-semibold">
-              <a target="_blank" class="prose" href={c.link}>
-                {c.company}
-              </a>
-            </span>
-            <div class="italic">{c.description}</div>
-          </div>
-        </li>
-      ))
-    }
+    {career.map(c => <li
+      class={`md:grid-cols-2 grid grid-cols-1 rounded-lg border-l-4 px-3 pt-2 pb-2 ${!c.to ? "border-skin-accent bg-skin-card-muted/20 shadow-xs" : "border-transparent"}`}
+    >
+      <div class="mt-0 font-semibold">
+        <FromYearToYear dateTimeFrom={c.from} dateTimeTo={c.to} />
+      </div>
+      <div class="mb-0 flex flex-wrap gap-x-1">
+        <span>{c.role}</span>
+        <span>@</span>
+        <span class="font-semibold">
+          <a target="_blank" class="prose" href={c.link}>
+            {c.company}
+          </a>
+        </span>
+        <div class="italic">{c.description}</div>
+      </div>
+    </li>)}
   </ul>
 
   <style></style>

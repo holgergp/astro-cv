@@ -9,6 +9,7 @@
   "bracketSpacing": true,
   "endOfLine": "lf",
   "plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
+  "astroCompressHTML": true,
   "tailwindStylesheet": "./src/styles/base.css",
   "overrides": [
     {
