@@ -22,6 +22,9 @@ pnpm-debug.log*
 # ignore .astro directory
 .astro
 
+# fallow cache
+.fallow/
+
 # yarn
 .yarn/*
 !.yarn/patches

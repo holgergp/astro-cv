@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  // Loaded with a <script> tag in Layout.astro, which fallow does not detect
+  "entry": ["public/toggle-theme.js"],
+  "health": {
+    // CRAP combines complexity with test coverage. This repo has no unit test
+    // coverage (only Playwright E2E tests), so fallow would assume low coverage
+    // and could fail a function with only four ifs. 0 turns the CRAP check off;
+    // the default cyclomatic (20) and cognitive (15) limits still apply.
+    "maxCrap": 0,
+  },
+}
