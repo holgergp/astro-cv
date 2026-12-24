@@ -101,7 +101,7 @@ Visual regression testing uses Playwright's `toHaveScreenshot()` in `tests/pages
 
 - **Always use pinned, exact versions** in `package.json` (e.g. `"tailwindcss": "4.3.3"`), never ranges like `^4.3.3` or `~4.3.3`.
 - Install new packages with `npm install --save-exact` (or `-E`).
-- Node.js is pinned in `.nvmrc` (currently 24.22.1); Netlify and the GitHub workflow read it.
+- Node.js is pinned in `.nvmrc` (currently 26.15.1); Netlify and the GitHub workflows read it. The production build on statichost.eu does not: it uses the Docker image in `statichost.yml`, so keep both on the same major version.
 - Some tools (e.g. `@tailwindcss/upgrade`, `astro add`) write caret ranges, so check `package.json` afterwards and pin them.
 - Prettier plugins are loaded only via `plugins` in `.prettierrc`. Don't pass `--plugin=...` on the command line: it replaces that list, which silently disabled `prettier-plugin-tailwindcss` (class sorting) until 2026-10.
 - `astroCompressHTML: true` in `.prettierrc` must match `compressHTML: true` in `astro.config.ts`. Without it, `prettier-plugin-astro` 1.x formats for Astro's `"jsx"` default and changes the whitespace in the generated HTML.
@@ -115,5 +115,5 @@ Visual regression testing uses Playwright's `toHaveScreenshot()` in `tests/pages
 - Main branch: `main`
 - **Branch protection on `main`**: changes go through PRs; the `build`, `lint` and `format` jobs of `.github/workflows/ci.yml` are required status checks. Run `npm run build`, `npm run lint` and `npm run format:check` locally before pushing.
 - ESLint uses the flat config in `eslint.config.mjs` (lints `.js`/`.mjs` and `.astro` files).
-- **Production deployment**: Deploys to statichost.eu via Github webhooks on push/merge to main (hosting in Europe)
+- **Production deployment**: Deploys to statichost.eu via Github webhooks on push/merge to main (hosting in Europe). Image, build command and output directory are set in `statichost.yml`; the statichost build log prints the image, command and commit it used
 - **Preview deployments**: Netlify is still used for PR preview deployments

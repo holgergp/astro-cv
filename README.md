@@ -30,7 +30,7 @@ All content is managed through Astro's Content Collections system, stored as JSO
 - **Framework**: Astro 5.x
 - **Styling**: Tailwind CSS with custom theming
 - **Deployment**:
-  - **Production**: statichost.eu (auto-deploys from `main` branch via Github webhooks, hosted in Europe)
+  - **Production**: statichost.eu (auto-deploys from `main` branch via Github webhooks, hosted in Europe; build configured in `statichost.yml`)
   - **Preview**: Netlify (for PR preview deployments)
 - **Content**: Astro Content Collections (JSON-based)
 - **Testing**: Playwright E2E tests
