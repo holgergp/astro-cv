@@ -42,7 +42,7 @@ All commands are run from the root of the project, from a terminal:
 | `npm run format`                     | Format codes with oxfmt                                                                                                          |
 | `npm run sync`                       | Generates TypeScript types for all Astro modules. [Learn more](https://docs.astro.build/en/reference/cli-reference/#astro-sync). |
 | `npm run cz`                         | Commit code changes with commitizen                                                                                              |
-| `npm run lint`                       | Lint with ESLint                                                                                                                 |
+| `npm run lint`                       | Lint with astro check and oxlint                                                                                                 |
 | `npm run test:e2e`                   | Run Playwright E2E tests                                                                                                         |
 | `npm run test:e2e:container`         | Run Playwright tests in the CI container, including screenshot comparisons                                                       |
 | `npm run test:e2e:update-screenshots` | Regenerate the screenshot baselines in the CI container                                                                          |
