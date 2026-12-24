@@ -19,6 +19,7 @@ npm run preview          # Preview production build locally
 npm run format           # Format code with Prettier
 npm run format:check     # Check code formatting
 npm run lint             # Run ESLint
+npm run fallow           # Find dead code, duplication and complex functions (run `npm run sync` first)
 
 # Testing
 npm run test:e2e                     # Run Playwright E2E tests (screenshot comparisons skipped locally)
@@ -113,7 +114,7 @@ Visual regression testing uses Playwright's `toHaveScreenshot()` in `tests/pages
 - Lint-staged runs Prettier on staged files before commit
 - Commitizen configured for conventional commits (use `npm run cz`)
 - Main branch: `main`
-- **Branch protection on `main`**: changes go through PRs; the `build`, `lint` and `format` jobs of `.github/workflows/ci.yml` are required status checks. Run `npm run build`, `npm run lint` and `npm run format:check` locally before pushing.
+- **Branch protection on `main`**: changes go through PRs; the `build`, `lint` and `format` jobs of `.github/workflows/ci.yml` are required status checks. The `lint` job also runs fallow. Run `npm run build`, `npm run lint`, `npm run fallow` and `npm run format:check` locally before pushing.
 - ESLint uses the flat config in `eslint.config.mjs` (lints `.js`/`.mjs` and `.astro` files).
 - **Production deployment**: Deploys to statichost.eu via Github webhooks on push/merge to main (hosting in Europe). Image, build command and output directory are set in `statichost.yml`; the statichost build log prints the image, command and commit it used
 - **Preview deployments**: Netlify is still used for PR preview deployments

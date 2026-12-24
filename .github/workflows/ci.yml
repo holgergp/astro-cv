@@ -35,6 +35,11 @@ jobs:
         run: npm ci
       - name: ESLint
         run: npm run lint
+      # fallow needs the types Astro generates into .astro/
+      - name: Generate Astro types
+        run: npm run sync
+      - name: fallow (dead code, duplication, complexity)
+        run: npm run fallow
 
   format:
     runs-on: ubuntu-24.04
