@@ -1,16 +1,25 @@
 [
   {
+    "from": "2026-09-01T00:00:00Z",
+    "company": "Raya Diagnostics",
+    "role": "Software Engineer",
+    "description": "Helping to improve teleradiology, and with it, access to medical care. I bring my experience in frontend development, architecture and mentoring to the team, and help shape how we learn, share knowledge and grow our engineering culture.",
+    "link": "https://www.raya-diagnostics.com"
+  },
+  {
     "from": "2024-10-01T00:00:00Z",
+    "to": "2026-06-30T00:00:00Z",
     "company": "JobRad",
     "role": "Senior Frontend Engineer",
-    "description": "Helping to build the future of sustainable mobility",
+    "description": "Built and owned core B2C products at Europe's leading company bike leasing platform, including the JobRad Rechner (2,000+ daily users) and the JobRad Preis Widget (60,000+ daily calls). Worked with agentic engineering and spec-driven development, joined the Developer Experience group, co-organized the Community of Practice Engineering and mentored new teammates.",
     "link": "https://jobrad.org"
   },
   {
-    "from": "2025-06-01T00:00:00Z",
+    "from": "2025-01-01T00:00:00Z",
+    "to": "2026-06-30T00:00:00Z",
     "company": "Increase Cycle Time - Der JobRad®-Development-Podcast",
-    "role": "Podcaster",
-    "description": "To this day, we do a podcast showcasing JobRad as a tech company. Topics range from development to UX to product development and organizational topics.",
+    "role": "Podcast Host",
+    "description": "Founded, organized and moderated a podcast on software development, agility, organization and motivation at JobRad, often joined by guests.",
     "link": "https://jobrad-increase-cycle-time.podigee.io/"
   },
   {
