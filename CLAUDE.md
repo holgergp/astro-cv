@@ -101,7 +101,7 @@ Visual regression testing uses Playwright's `toHaveScreenshot()` in `tests/pages
 
 - **Always use pinned, exact versions** in `package.json` (e.g. `"tailwindcss": "4.3.3"`), never ranges like `^4.3.3` or `~4.3.3`.
 - Install new packages with `npm install --save-exact` (or `-E`).
-- Node.js is pinned in `.nvmrc` (currently 24.22.1); Netlify and the GitHub workflow read it.
+- Node.js is pinned in `.nvmrc` (currently 26.15.1); Netlify and the GitHub workflow read it.
 - Some tools (e.g. `@tailwindcss/upgrade`, `astro add`) write caret ranges, so check `package.json` afterwards and pin them.
 - Prettier plugins are loaded only via `plugins` in `.prettierrc`. Don't pass `--plugin=...` on the command line: it replaces that list, which silently disabled `prettier-plugin-tailwindcss` (class sorting) until 2026-10.
 - `prettier-plugin-tailwindcss` 0.8.x once corrupted `.astro` files (replaced them with `<object></object>`) with prettier 3.6; with prettier 3.9.10 it formats identically to 0.7.4. Still dry-run prettier on a copy after bumping prettier or its plugins, since the lint-staged hook runs `prettier --write`.
