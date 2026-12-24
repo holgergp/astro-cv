@@ -9,8 +9,8 @@
     "preview": "astro preview",
     "sync": "astro sync",
     "astro": "astro",
-    "format:check": "prettier --check .",
-    "format": "prettier --write .",
+    "format:check": "oxfmt --check",
+    "format": "oxfmt",
     "cz": "cz",
     "prepare": "husky install",
     "lint": "eslint .",
@@ -41,9 +41,7 @@
     "globals": "17.15.0",
     "husky": "9.1.7",
     "lint-staged": "17.7.0",
-    "prettier": "3.10.2",
-    "prettier-plugin-astro": "1.1.2",
-    "prettier-plugin-tailwindcss": "0.8.1"
+    "oxfmt": "0.84.0"
   },
   "config": {
     "commitizen": {
@@ -51,8 +49,6 @@
     }
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx,json,astro}": [
-      "prettier --write"
-    ]
+    "*": "oxfmt --no-error-on-unmatched-pattern"
   }
 }
