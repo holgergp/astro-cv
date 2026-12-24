@@ -11,20 +11,16 @@ const buzzwords = buzzwordCollection.flatMap(c => c.data);
 <PageLayout frontmatter={{ title: "Buzzwords", activeNav: "buzzwords" }}>
   <p>My attempt to group the things I learned along the years:</p>
   <ul class="">
-    {
-      buzzwords.map(b => (
-        <li class="md:grid-cols-2 grid grid-cols-1 gap-y-0.5 pt-2 pb-1">
-          <div class="mt-0">
-            <div class="font-semibold">{b.name}</div>
-          </div>
-          <div class="mb-0 flex flex-wrap gap-x-1 gap-y-2">
-            {b.buzzwords.map(bw => (
-              <Pill>{bw}</Pill>
-            ))}
-          </div>
-        </li>
-      ))
-    }
+    {buzzwords.map(b => <li
+      class="md:grid-cols-2 grid grid-cols-1 gap-y-0.5 pt-2 pb-1"
+    >
+      <div class="mt-0">
+        <div class="font-semibold">{b.name}</div>
+      </div>
+      <div class="mb-0 flex flex-wrap gap-x-1 gap-y-2">
+        {b.buzzwords.map(bw => <Pill>{bw}</Pill>)}
+      </div>
+    </li>)}
   </ul>
 
   <style></style>

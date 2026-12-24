@@ -19,10 +19,10 @@ const socialCount = SOCIALS.filter(social => social.active).length;
         sweetspot most of the time!
       </p>
       <p>
-        But tech-lingo is just one part of me:<br /> I find joy in the human side
-        of development. Helping others get better at what they do! Listening, communicating,
-        mentoring, organizing meetups and events and of course sharing the things
-        I learned along my way.
+        But tech-lingo is just one part of me:<br /> I find joy in the human
+        side of development. Helping others get better at what they do!
+        Listening, communicating, mentoring, organizing meetups and events and
+        of course sharing the things I learned along my way.
       </p>
       <p>And with all of that: I enjoy learning from that and grow with it.</p>
       <p>
@@ -36,7 +36,9 @@ const socialCount = SOCIALS.filter(social => social.active).length;
         <span
           ><a class="prose" target="_blank" href="/cv/CV_HGP_EN.pdf"
             >download it here</a
-          > oder <a class={"prose"} target="_blank" href="/cv/CV_HGP_DE.pdf"
+          >
+          oder
+          <a class={"prose"} target="_blank" href="/cv/CV_HGP_DE.pdf"
             >hier (auf Deutsch)</a
           ></span
         >
@@ -45,12 +47,10 @@ const socialCount = SOCIALS.filter(social => social.active).length;
       {
         // only display if at least one social link is enabled
 
-        socialCount > 0 && (
-          <div class="">
-            <p class="mb-0">Find me online:</p>
-            <Socials />
-          </div>
-        )
+        socialCount > 0 && <div class="">
+          <p class="mb-0">Find me online:</p>
+          <Socials />
+        </div>
       }
     </p>
 
