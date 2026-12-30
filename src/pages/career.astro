@@ -2,10 +2,11 @@
 import { getCollection } from "astro:content";
 import FromYearToYear from "@components/FromYearToYear.astro";
 import PageLayout from "../layouts/PageLayout.astro";
+import { currentFirst } from "@utils/currentFirst";
 
 const careerCollection = await getCollection("career");
 
-const career = careerCollection.flatMap(c => c.data);
+const career = currentFirst(careerCollection.flatMap(c => c.data));
 ---
 
 <PageLayout frontmatter={{ title: "Career", activeNav: "career" }}>
