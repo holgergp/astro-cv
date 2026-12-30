@@ -21,6 +21,7 @@ npm run format:check     # Check code formatting
 npm run lint             # Run ESLint
 
 # Testing
+npm run test:unit                    # Run Vitest unit tests (src/**/*.test.ts)
 npm run test:e2e                     # Run Playwright E2E tests (screenshot comparisons skipped locally)
 npm run test:e2e:container           # Run them in the CI container, including screenshots (podman or docker)
 npm run test:e2e:update-screenshots  # Regenerate screenshot baselines in the CI container
@@ -43,7 +44,7 @@ The site uses Astro Content Collections (defined in `src/content.config.ts`, eac
 - **certifications**: JSON array of certifications
 - **projects**: JSON array of project items with date ranges, roles, and buzzwords
 
-All collection data lives in `src/content/[collection-name]/` directories, one JSON file per collection. Read it with `getCollection(...)` / `getEntry(...)`; the entry id is the file name without extension.
+All collection data lives in `src/content/[collection-name]/` directories, one JSON file per collection. The career and projects pages list current entries (no `to` date) first via `src/utils/currentFirst.ts`; otherwise entries keep their file order. Read it with `getCollection(...)` / `getEntry(...)`; the entry id is the file name without extension.
 
 ### Pages Structure
 
@@ -87,6 +88,8 @@ Images shown on pages live in `src/assets/` and are rendered with `<Picture>`/`<
 
 ### Testing
 
+Unit tests use Vitest (`vitest.config.mts`, via Astro's `getViteConfig`) and live next to the code as `src/**/*.test.ts`.
+
 E2E tests use Playwright with a single chromium browser configuration. Tests are in `tests/` directory and run against the preview server on `127.0.0.1` ("localhost" resolves to `::1` in the CI container).
 
 Visual regression testing uses Playwright's `toHaveScreenshot()` in `tests/pages.spec.ts`: every page in light/dark at 1280px and 390px, with baselines in `tests/screenshots/`. Baselines must be rendered in the same `mcr.microsoft.com/playwright` container image CI uses (local browsers differ by a few anti-aliased pixels), so `ignoreSnapshots` skips the comparisons outside CI. After an intended visual change, update the baselines with `npm run test:e2e:update-screenshots` or run the **Update Screenshots** workflow on the PR branch (Actions → Run workflow). The workflow commits the new baselines and then starts the CI and Playwright workflows via `workflow_dispatch`, because pushes made with `GITHUB_TOKEN` don't trigger workflows.
@@ -95,6 +98,7 @@ Visual regression testing uses Playwright's `toHaveScreenshot()` in `tests/pages
 
 - **Astro 7.x** - Core framework (needs Node >= 22.23.4)
 - **Tailwind CSS** - Styling with custom theme system
+- **Vitest** - Unit testing
 - **Playwright** - E2E testing
 
 ## Dependency Versions
