@@ -1,9 +1,29 @@
 [
   {
+    "from": "2026-09-01T00:00:00Z",
+    "branch": "Startup | Healthtech",
+    "roles": ["Software Engineer"],
+    "description": "Helping to improve teleradiology, and with it, access to medical care",
+    "forCompany": "Raya Diagnostics",
+    "buzzwords": [
+      "React.js",
+      "TypeScript",
+      "Java",
+      "vitest",
+      "JUnit",
+      "Playwright",
+      "Gitlab",
+      "Kubernetes",
+      "Claude",
+      "Orca"
+    ]
+  },
+  {
     "from": "2024-10-01T00:00:00Z",
+    "to": "2026-06-30T00:00:00Z",
     "branch": "Financial Services | Mobility",
     "roles": ["Senior Frontend Engineer"],
-    "description": "Helping to build the future of sustainable mobility",
+    "description": "Built and owned core B2C products at Europe's leading company bike leasing platform, including the JobRad Rechner (2,000+ daily users) and the JobRad Preis Widget (60,000+ daily calls).",
     "forCompany": "JobRad",
     "buzzwords": [
       "React.js",
@@ -17,7 +37,10 @@
       "Python",
       "Github",
       "Github Actions",
-      "BrowserStack"
+      "BrowserStack",
+      "Claude Code",
+      "Open Code",
+      "Spec-driven development"
     ]
   },
   {
