@@ -28,7 +28,6 @@ npm run test:e2e:update-screenshots  # Regenerate screenshot baselines in the CI
 
 # Other
 npm run sync             # Generate TypeScript types for Astro modules
-npm run cz               # Commit with commitizen (conventional commits)
 ```
 
 ## Architecture
@@ -115,7 +114,7 @@ Visual regression testing uses Playwright's `toHaveScreenshot()` in `tests/pages
 
 - Uses Husky for git hooks
 - Lint-staged runs Prettier on staged files before commit
-- Commitizen configured for conventional commits (use `npm run cz`)
+- Commit messages follow Conventional Commits (e.g. `feat(career): ...`); nothing enforces this
 - Main branch: `main`
 - **Branch protection on `main`**: changes go through PRs; the `build`, `lint` and `format` jobs of `.github/workflows/ci.yml` are required status checks. Run `npm run build`, `npm run lint` and `npm run format:check` locally before pushing.
 - ESLint uses the flat config in `eslint.config.mjs` (lints `.js`/`.mjs` and `.astro` files).
