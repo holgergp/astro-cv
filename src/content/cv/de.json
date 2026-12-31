@@ -1,0 +1,87 @@
+{
+  "title": "Lead Product Engineer",
+  "tags": ["React.js", "Next.js", "TypeScript", "Testing", "AWS", "Kotlin"],
+  "details": [
+    {
+      "label": "Geburtsdatum",
+      "lines": ["24.04.1978"]
+    },
+    {
+      "label": "Nationalität",
+      "lines": ["Deutsch"]
+    },
+    {
+      "label": "Wohnort",
+      "lines": ["Düsseldorf"]
+    },
+    {
+      "label": "Sprachen",
+      "lines": [
+        "Deutsch (Muttersprache)",
+        "Englisch (sehr gute Kenntnisse)",
+        "Japanisch (Grundlagen)",
+        "Italienisch (Grundlagen)",
+        "Spanisch (Grundlagen)",
+        "Französisch (Grundlagen)"
+      ]
+    },
+    {
+      "label": "Email",
+      "lines": [
+        "[holger@grosse-plankermann.com](mailto:holger@grosse-plankermann.com)"
+      ]
+    },
+    {
+      "label": "Linkedin",
+      "lines": [
+        "[https://www.linkedin.com/in/holgergp/](https://www.linkedin.com/in/holgergp/)"
+      ]
+    },
+    {
+      "label": "Mastodon",
+      "lines": [
+        "[https://chaos.social/@holgergp](https://chaos.social/@holgergp)"
+      ]
+    },
+    {
+      "label": "Github",
+      "lines": ["[https://github.com/holgergp](https://github.com/holgergp)"]
+    }
+  ],
+  "about": [
+    "Ich entwickle gerne tolle Software. Dabei sind das Frontend und Cloudumgebungen oft meine Schwerpunkte.\nDie Technik ist aber nur eine Seite: Es macht mir gleichzeitig auch sehr viel Spaß, Leuten dabei zu helfen bessere Entwickler:innen zu werden.\nDurch ein offenes Ohr, durch Kommunikation, durch Mentoring, durch Organisation von Veranstaltungen für den Austausch und natürlich durch das Teilen von Wissen."
+  ],
+  "hobbies": {
+    "label": "Hobbys",
+    "text": "Youtube, Podcasten, Kochen, guter Kaffee, Musik, Gitarre spielen, Gesellschaftsspiele, Fotografieren"
+  },
+  "signedAt": "Düsseldorf, Dezember 2026",
+  "labels": {
+    "details": "Zur Person",
+    "about": "Über mich",
+    "career": "Karriere und Bildung",
+    "buzzwords": "Buzzwords",
+    "publications": "Veröffentlichungen und Vorträge",
+    "certifications": "Schulungen (Auszug)",
+    "projects": "Projekte",
+    "today": "heute",
+    "ongoing": "Laufend",
+    "with": "Mit"
+  },
+  "translations": {
+    "Methods": "Methoden",
+    "Languages": "Sprachen",
+    "Developer Workflow": "Entwicklungsworkflow",
+    "Interest": "Interessen",
+    "Software architecture": "Software Architektur",
+    "The Web": "Web-Technologien",
+    "Functional Programming": "funktionale Programmierung",
+    "Mozilla SOAP Interface": "Mozilla SOAP Schnittstelle",
+    "Engineer": "Entwickler",
+    "Student Engineer": "Entwickler",
+    "Architect": "Architekt",
+    "Technical Project Lead": "Technischer Projektleiter",
+    "Chair of Process Control Engineering (ACPLT)": "Lehrstuhl für Prozessleittechnik (ACPLT)",
+    "Papperlapapp - Spaß mit Klammern (Fun with brackets)": "Papperlapapp - Spaß mit Klammern"
+  }
+}

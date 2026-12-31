@@ -1,0 +1,70 @@
+name: Update CV PDFs
+# Run manually on a PR branch ("Run workflow", pick the branch) to regenerate
+# the CV PDFs in public/cv/ from src/content/ and commit them
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  # Pushes made with GITHUB_TOKEN don't trigger workflows, so the required
+  # checks are started explicitly via workflow_dispatch after the push
+  actions: write
+
+jobs:
+  playwright-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        run: echo "version=$(jq -r '.devDependencies["@playwright/test"]' package.json)" >> "$GITHUB_OUTPUT"
+
+  update:
+    needs: playwright-version
+    if: github.ref_name != 'main'
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    # Chromium is preinstalled in this image
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
+    outputs:
+      pushed: ${{ steps.commit.outputs.pushed }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate PDFs
+        run: npm run cv:pdf
+      - name: Commit and push the PDFs
+        id: commit
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git add public/cv
+          if git diff --cached --quiet; then
+            echo "No PDF changes" >> "$GITHUB_STEP_SUMMARY"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs(cv): regenerate CV PDFs"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+  # Separate job: the Playwright image has no gh CLI
+  run-checks:
+    needs: update
+    if: needs.update.outputs.pushed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run checks on the new commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+          gh workflow run playwright.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"

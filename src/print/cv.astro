@@ -1,0 +1,319 @@
+---
+// Print version of the CV. Not a page of the website: only
+// scripts/generate-cv-pdfs.mjs adds this route, to render it to a PDF.
+// Sizes are in pt and match the CV that used to be exported from Pages.
+import { getCollection } from "astro:content";
+import "@fontsource/anonymous-pro/400.css";
+import "@fontsource/anonymous-pro/400-italic.css";
+import "@fontsource/anonymous-pro/700.css";
+import { SITE } from "@config";
+import { currentFirst } from "@utils/currentFirst";
+import RichText from "./RichText.astro";
+import photo from "./photo.jpg";
+import signature from "./signature.png";
+
+export const getStaticPaths = async () =>
+  (await getCollection("cv")).map(({ id, data }) => ({
+    params: { lang: id },
+    props: { cv: data },
+  }));
+
+const { lang } = Astro.params;
+const { cv } = Astro.props;
+const { labels } = cv;
+
+const career = currentFirst(
+  (await getCollection("career")).flatMap(c => c.data)
+).map(item => {
+  const text = item.print?.[lang];
+  if (!text) {
+    throw new Error(`career.json: "${item.company}" has no print.${lang} text`);
+  }
+  return { ...item, text };
+});
+// Every translation has to be used, so that renaming an English term does not
+// silently leave it untranslated
+const unused = new Set(Object.keys(cv.translations));
+const t = (text: string) => {
+  unused.delete(text);
+  return cv.translations[text] ?? text;
+};
+
+const buzzwords = (await getCollection("buzzwords"))
+  .flatMap(c => c.data)
+  .map(b => ({
+    name: t(b.name),
+    buzzwords: [...b.buzzwords, ...(b.printOnly ?? [])].map(t),
+  }));
+// Most titles stay in their original language, so translations are optional
+const publications = (await getCollection("publications"))
+  .flatMap(c => c.data)
+  .map(p => ({
+    ...p,
+    title: (p.print?.[lang] ?? p.title).trim(),
+    source: p.source && t(p.source),
+  }));
+const certifications = (await getCollection("certifications")).flatMap(
+  c => c.data
+);
+const projects = currentFirst(
+  (await getCollection("projects")).flatMap(c => c.data)
+).map(p => {
+  const translated = p.print?.[lang];
+  if (!translated && lang !== "en") {
+    throw new Error(
+      `projects.json: "${p.description}" has no print.${lang} texts`
+    );
+  }
+  return {
+    ...p,
+    ...translated,
+    forCompany: p.forCompany && t(p.forCompany),
+    roles: p.roles.map(t),
+    buzzwords: p.buzzwords.map(t),
+  };
+});
+
+if (unused.size > 0) {
+  throw new Error(
+    `cv/${lang}.json: unused translations: ${[...unused].join(", ")}`
+  );
+}
+
+// Dates are stored as UTC midnight, so read them as UTC too
+const year = (date: string) => date.slice(0, 4);
+const month = (date: string) => `${date.slice(5, 7)}/${date.slice(0, 4)}`;
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <title>{`CV ${SITE.author}`}</title>
+  </head>
+  <body>
+    <header>
+      <h1><b>CV</b> {SITE.author}</h1>
+      <p class="title">{cv.title}</p>
+      <p class="tags">{cv.tags.join(", ")}</p>
+      <img class="photo" src={photo.src} alt={SITE.author} />
+    </header>
+
+    <section class="details">
+      <h2>{labels.details}</h2>
+      {cv.details.map(d => <div class="row">
+        <div>{d.label}</div>
+        <div>{d.lines.map(line => <div><RichText text={line} /></div>)}</div>
+      </div>)}
+    </section>
+
+    <section class="about">
+      <h2>{labels.about}</h2>
+      {cv.about.map(text => <p>{text}</p>)}
+    </section>
+
+    <section class="new-page">
+      <h2>{labels.career}</h2>
+      {career.map(c => <div class="row">
+        <div>{year(c.from)} - {c.to ? year(c.to) : labels.today}</div>
+        <div class="lines"><RichText text={c.text} /></div>
+      </div>)}
+    </section>
+
+    <section>
+      <h2>{labels.buzzwords}</h2>
+      {buzzwords.map(b => <div class="row">
+        <div>{b.name}</div>
+        <div>{b.buzzwords.join(", ")}</div>
+      </div>)}
+    </section>
+
+    <section class="new-page">
+      <h2>{labels.publications}</h2>
+      {publications.map(p => <div class="row">
+        <div>{p.date ? year(p.date) : labels.ongoing}</div>
+        <div>
+          {p.coauthor && `${labels.with} ${p.coauthor}: `}
+          {p.link ? <a href={p.link}>{p.title}</a> : <b>{p.title}</b>}
+          {p.source && <div>{p.source}</div>}
+        </div>
+      </div>)}
+    </section>
+
+    <section>
+      <h2>{labels.certifications}</h2>
+      {certifications.map(c => <div class="row">
+        <div>{c.date ? year(c.date) : labels.ongoing}</div>
+        <div>
+          <b>{c.title}</b>
+          {c.source && <span class="source">({c.source})</span>}
+        </div>
+      </div>)}
+    </section>
+
+    {cv.hobbies && <section>
+      <h2>{cv.hobbies.label}</h2>
+      <p>{cv.hobbies.text}</p>
+    </section>}
+
+    <section class="new-page projects">
+      <h2>{labels.projects}</h2>
+      {projects.map((p, i) => <div class="project">
+        {p.forCompany !== projects[i - 1]?.forCompany && <h3>
+          {p.forCompany}
+        </h3>}
+        <div class="row">
+          <div>{month(p.from)} - {p.to ? month(p.to) : labels.today}</div>
+          <div>{p.branch}</div>
+        </div>
+        <div class="row">
+          <div></div>
+          <div><i>{p.description}</i></div>
+        </div>
+        <div class="row">
+          <div></div>
+          <div>{p.roles.join(", ")}</div>
+        </div>
+        <div class="row">
+          <div></div>
+          <div>{p.buzzwords.join(", ")}</div>
+        </div>
+      </div>)}
+    </section>
+
+    <footer>
+      <p>{cv.signedAt}</p>
+      <img src={signature.src} alt="" />
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @page {
+    size: A4;
+    margin: 20mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    position: relative;
+    font:
+      11pt/13pt "Anonymous Pro",
+      monospace;
+    color: #000;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    font-weight: 700;
+    color: inherit;
+  }
+
+  h1 {
+    font-size: 30pt;
+    line-height: 42pt;
+    font-weight: 400;
+  }
+
+  h2 {
+    font-size: 18pt;
+    line-height: 26pt;
+    margin-bottom: 9pt;
+    break-after: avoid;
+  }
+
+  h3 {
+    font-size: 11pt;
+    line-height: 13pt;
+    width: 156pt;
+    padding: 0 4pt;
+    margin: 18pt 0 17pt;
+  }
+
+  .title {
+    margin-top: 6pt;
+    font-size: 22pt;
+    line-height: 30pt;
+  }
+
+  .tags {
+    margin-top: 15pt;
+    font-weight: 700;
+  }
+
+  .photo {
+    position: absolute;
+    top: 56pt;
+    left: 325.5pt;
+    width: 128.2pt;
+  }
+
+  section {
+    margin-top: 12pt;
+  }
+
+  .details {
+    margin-top: 47pt;
+  }
+
+  .about {
+    margin-top: 22pt;
+  }
+
+  .about p {
+    white-space: pre-line;
+  }
+
+  .about p + p {
+    margin-top: 13pt;
+  }
+
+  .new-page {
+    margin-top: 0;
+    break-before: page;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 148pt 1fr;
+    min-height: 22.75pt;
+    padding: 4pt 0;
+    break-inside: avoid;
+  }
+
+  .row > div {
+    padding: 0 4pt;
+  }
+
+  .lines {
+    white-space: pre-line;
+  }
+
+  /* Moves to the next line as a whole if it does not fit */
+  .source {
+    display: inline-block;
+  }
+
+  .projects .row {
+    grid-template-columns: 183.5pt 1fr;
+  }
+
+  .project {
+    break-inside: avoid;
+  }
+
+  footer {
+    margin-top: 40pt;
+    break-inside: avoid;
+  }
+
+  footer img {
+    display: block;
+    width: 234pt;
+    margin: 6pt 0 0 -16.6pt;
+  }
+</style>

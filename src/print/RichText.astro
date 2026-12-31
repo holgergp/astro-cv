@@ -1,0 +1,11 @@
+---
+import { parseLinks } from "@utils/parseLinks";
+
+export interface Props {
+  text: string;
+}
+
+const parts = parseLinks(Astro.props.text);
+---
+
+{parts.map(p => (p.href ? <a href={p.href}>{p.text}</a> : p.text))}

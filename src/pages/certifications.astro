@@ -5,7 +5,9 @@ import YearOrOngoing from "../components/YearOrOngoing.astro";
 
 const certificationCollection = await getCollection("certifications");
 
-const certifications = certificationCollection.flatMap(c => c.data);
+const certifications = certificationCollection
+  .flatMap(c => c.data)
+  .filter(c => !c.printOnly);
 ---
 
 <PageLayout

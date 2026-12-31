@@ -44,6 +44,14 @@
       "Solid.js",
       "Recoil",
       "Jotai"
+    ],
+    "printOnly": [
+      "vite",
+      "shadcn",
+      "radix-ui",
+      "Electron",
+      "Eclipse RCP",
+      "Swing"
     ]
   },
   {
@@ -70,7 +78,8 @@
       "Postgres",
       "MySQL",
       "Phoenix"
-    ]
+    ],
+    "printOnly": ["yarn"]
   },
   {
     "name": "Testing",
@@ -126,7 +135,13 @@
       "Claude Code",
       "Open Code",
       "Orca"
-    ]
+    ],
+    "printOnly": ["Eclipse"]
+  },
+  {
+    "name": "OS",
+    "buzzwords": [],
+    "printOnly": ["MacOS", "Windows", "Linux"]
   },
   {
     "name": "Interest",

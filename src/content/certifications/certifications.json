@@ -10,14 +10,38 @@
     "title": "Mental Health First Aider"
   },
   {
+    "title": "Mob Programming",
+    "date": "2019-01-01T00:00:00Z",
+    "source": "Woody Zuill",
+    "printOnly": true
+  },
+  {
     "title": "Kotlin for Java Developers",
     "source": "Svetlana Isakova, Andrey Breslav; Coursera",
     "date": "2017-01-01T00:00:00Z"
   },
   {
+    "title": "Schreibwerkstatt",
+    "date": "2017-01-01T00:00:00Z",
+    "source": "Stefanie Marek",
+    "printOnly": true
+  },
+  {
+    "title": "Crafting Code",
+    "date": "2016-01-01T00:00:00Z",
+    "source": "Sandro Mancuso",
+    "printOnly": true
+  },
+  {
     "title": "Systemisches Kommunizieren und Handeln",
     "date": "2016-01-01T00:00:00Z",
     "source": "Uwe Henke"
+  },
+  {
+    "title": "Fast track to Akka with Scala",
+    "date": "2016-01-01T00:00:00Z",
+    "source": "Heiko Seeberger",
+    "printOnly": true
   },
   {
     "title": "Principles of Reactive Programming",
@@ -33,5 +57,28 @@
     "title": "Functional Programming Principles in Scala",
     "date": "2014-01-01T00:00:00Z",
     "source": "Martin Odersky; Coursera"
+  },
+  {
+    "title": "Workshop „Architekturdokumentation mit Arc42“",
+    "date": "2013-01-01T00:00:00Z",
+    "source": "Stefan Zörner",
+    "printOnly": true
+  },
+  {
+    "title": "Fortbildung zum „Certified Professional for Requirements Engineering“ (CPRE)",
+    "date": "2011-01-01T00:00:00Z",
+    "printOnly": true
+  },
+  {
+    "title": "SCRUM Workshop",
+    "date": "2010-01-01T00:00:00Z",
+    "source": "Dr. Christoph Mathis",
+    "printOnly": true
+  },
+  {
+    "title": "Software-Architekturen - Qualitätseigenschaften und Sicherung",
+    "date": "2006-01-01T00:00:00Z",
+    "source": "Frank Buschmann",
+    "printOnly": true
   }
 ]

@@ -16,7 +16,13 @@
       "Kubernetes",
       "Claude",
       "Orca"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Startup | Healthtech",
+        "description": "Die Teleradiologie verbessern und damit den Zugang zu medizinischer Versorgung"
+      }
+    }
   },
   {
     "from": "2024-10-01T00:00:00Z",
@@ -41,14 +47,20 @@
       "Claude Code",
       "Open Code",
       "Spec-driven development"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Finanzdienstleistung | Mobilität",
+        "description": "Entwicklung und Verantwortung zentraler B2C-Produkte bei Europas führender Dienstrad-Leasing-Plattform, darunter der JobRad Rechner (über 2.000 Nutzer:innen täglich) und das JobRad Preis Widget (über 60.000 Aufrufe täglich)."
+      }
+    }
   },
   {
     "from": "2023-07-01T00:00:00Z",
     "to": "2024-03-01T00:00:00Z",
     "branch": "Early Stage startup | Developer Tooling",
     "roles": ["Senior Product Engineer", "Lead Frontend Engineer"],
-    "description": "Developing an observability solution with a focus on open-telemtery",
+    "description": "Developing an observability solution with a focus on OpenTelemetry",
     "forCompany": "Dash0",
     "buzzwords": [
       "Next.js",
@@ -69,7 +81,13 @@
       "Github",
       "Vercel",
       "Clerk"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Early Stage Startup | Developer Tooling",
+        "description": "Entwicklung einer Observability Lösung mit Fokus auf OpenTelemetry"
+      }
+    }
   },
   {
     "from": "2022-10-01T00:00:00Z",
@@ -89,7 +107,13 @@
       "Gitlab CI",
       "Docker",
       "Kubernetes"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Unternehmensinformations-Dienstleistung",
+        "description": "Erstellung eines Tools zur teilautomatischen Erfassung von Unternehmensinformations-Dokumenten"
+      }
+    }
   },
   {
     "from": "2021-01-01T00:00:00Z",
@@ -97,7 +121,7 @@
     "forCompany": "codecentric AG",
     "branch": "E-Commerce",
     "roles": ["Engineer"],
-    "description": "Connecting a swiss sales system to the online sales platform,  developing a recommendation feed for a new app generation",
+    "description": "Connecting a Swiss sales system to the online sales platform, developing a recommendation feed for a new app generation",
     "buzzwords": [
       "AWS",
       "AWS Lambda",
@@ -118,7 +142,13 @@
       "Akamai",
       "Google Optimize",
       "Google Analytics"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "E-Commerce",
+        "description": "Einbindung des Schweizer Verkaufssystems in den Online-Verkaufsprozess, Entwicklung eines Empfehlungs-Feeds für eine neue App"
+      }
+    }
   },
   {
     "from": "2019-01-01T00:00:00Z",
@@ -141,7 +171,13 @@
       "Cosmos DB",
       "Gitlab",
       "Jenkins"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Versicherung",
+        "description": "Entwicklung einer Mobile App für das Versicherungsportal"
+      }
+    }
   },
   {
     "from": "2017-05-01T00:00:00Z",
@@ -167,7 +203,13 @@
       "HSQL",
       "GitlabCI",
       "Jenkins"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Mode",
+        "description": "Entwicklung eines Systems zur Unterstützung der Einkäufer des Kunden"
+      }
+    }
   },
   {
     "from": "2018-11-30T00:00:00Z",
@@ -176,7 +218,13 @@
     "branch": "Coworking Space",
     "roles": ["Engineer"],
     "description": "Extension of a system for coworker management",
-    "buzzwords": ["Elixir", "Phoenix", "Docker", "Postgres", "Github"]
+    "buzzwords": ["Elixir", "Phoenix", "Docker", "Postgres", "Github"],
+    "print": {
+      "de": {
+        "branch": "Coworking Space",
+        "description": "Erweiterung eines Systems zur Mitgliederpflege"
+      }
+    }
   },
   {
     "from": "2016-08-30T00:00:00Z",
@@ -184,12 +232,18 @@
     "forCompany": "codecentric AG",
     "branch": "E-Commerce",
     "roles": ["Engineer", "Tester"],
-    "description": "Developing of an order managerment system for a webshop",
-    "buzzwords": ["Mule", "Spring", "JUnit", "Spark Framework", "Java"]
+    "description": "Developing an order management system for a webshop",
+    "buzzwords": ["Mule", "Spring", "JUnit", "Spark Framework", "Java"],
+    "print": {
+      "de": {
+        "branch": "Mode",
+        "description": "Entwicklung eines Bestellsystems für einen Webshop"
+      }
+    }
   },
   {
-    "from": "2016-08-30T00:00:00Z",
-    "to": "2017-05-01T00:00:00Z",
+    "from": "2015-10-01T00:00:00Z",
+    "to": "2016-08-01T00:00:00Z",
     "forCompany": "codecentric AG",
     "branch": "Insurance",
     "roles": ["Engineer", "Tester"],
@@ -203,7 +257,13 @@
       "Tomcat",
       "Jenkins",
       "Java"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Versicherung",
+        "description": "Entwicklung eines Portals für Endkunden"
+      }
+    }
   },
   {
     "from": "2013-12-01T00:00:00Z",
@@ -228,7 +288,13 @@
       "JUnit",
       "Mockito",
       "Java"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Finanzinformationsdienstleistung",
+        "description": "Unterstützung der Prozesssteuerung für die Erstellung von Wirtschaftsauskünften"
+      }
+    }
   },
   {
     "from": "2013-01-01T00:00:00Z",
@@ -253,7 +319,13 @@
       "Subversion",
       "Maven",
       "Java"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Versicherung",
+        "description": "Webbasierte Lösung für die Beratung und den Verkauf von Versicherungsprodukten"
+      }
+    }
   },
   {
     "from": "2009-04-01T00:00:00Z",
@@ -287,7 +359,13 @@
       "Ant",
       "Weblogic AS",
       "Oracle DB"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Finanzinformationsdienstleistung",
+        "description": "Rich-Client System zur Erfassung und Verwaltung von Wirtschaftsauskünften"
+      }
+    }
   },
   {
     "from": "2009-02-01T00:00:00Z",
@@ -313,7 +391,13 @@
       "Subversion",
       "JBoss AS",
       "DB2/400"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Logistik",
+        "description": "Webbasierte Sendungsdatenverwaltung"
+      }
+    }
   },
   {
     "from": "2008-03-01T00:00:00Z",
@@ -341,7 +425,13 @@
       "Subversion",
       "JBoss AS",
       "Oracle DB"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Versicherungen",
+        "description": "Webbasierte Lösung für den Verkauf von Versicherungsprodukten"
+      }
+    }
   },
   {
     "from": "2007-01-01T00:00:00Z",
@@ -364,7 +454,13 @@
       "Subversion",
       "Websphere AS",
       "DB2/400"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Gewerkschaft",
+        "description": "Agenturlösung für die Verwaltung von Versicherungsprodukten als Erweiterung einer dezentralen webbasierten Mitgliederverwaltung"
+      }
+    }
   },
   {
     "from": "2006-04-01T00:00:00Z",
@@ -397,7 +493,13 @@
       "Glassfish",
       "MySQL",
       "DB2/400"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Finanzdienstleister",
+        "description": "Webbasiertes Händler-Frontend für den Kreditverkauf eines Finanzdienstleisters auf dem deutschen und internationalen Markt"
+      }
+    }
   },
   {
     "from": "2006-04-01T00:00:00Z",
@@ -416,7 +518,13 @@
       "Subversion",
       "Tomcat",
       "MySQL"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "IT-Dienstleister",
+        "description": "Erweiterung eines Projekterfassungssystems"
+      }
+    }
   },
   {
     "from": "2002-07-01T00:00:00Z",
@@ -432,6 +540,12 @@
       "Axis",
       "Tomcat",
       "CVS"
-    ]
+    ],
+    "print": {
+      "de": {
+        "branch": "Universität/Lehrstuhl",
+        "description": "Prä-Ajax Browser-Bibliothek für prozessleittechnische Daten und Web Services als Verbindung zu prozessleittechnischen Systemen"
+      }
+    }
   }
 ]
