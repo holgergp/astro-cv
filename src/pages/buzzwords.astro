@@ -5,7 +5,9 @@ import Pill from "../components/Pill.astro";
 
 const buzzwordCollection = await getCollection("buzzwords");
 
-const buzzwords = buzzwordCollection.flatMap(c => c.data);
+const buzzwords = buzzwordCollection
+  .flatMap(c => c.data)
+  .filter(b => b.buzzwords.length > 0);
 ---
 
 <PageLayout frontmatter={{ title: "Buzzwords", activeNav: "buzzwords" }}>

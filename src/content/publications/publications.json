@@ -4,14 +4,20 @@
     "coauthor": "Stefan Spittank",
     "link": "https://papperlapapp.dev",
     "title": "Over 50 episodes of the frontend focussed youtube channel",
-    "featured": true
+    "featured": true,
+    "print": {
+      "de": "Über 50 Folgen des Youtube-Kanals zu Frontend-Themen"
+    }
   },
   {
     "source": "@autoweird.fm",
     "coauthor": "Benedikt Ritter",
     "link": "https://autoweird.fm",
     "title": "Over 100 episodes of the developer focussed podcast",
-    "featured": true
+    "featured": true,
+    "print": {
+      "de": "Über 100 Folgen des Entwickler-Podcasts"
+    }
   },
   {
     "date": "2026-06-30T00:00:00Z",
@@ -19,7 +25,10 @@
     "coauthor": "Urs Lange",
     "link": "https://jobrad-increase-cycle-time.podigee.io/",
     "title": "11 episodes of the podcast showcasing JobRad as a software development company",
-    "featured": true
+    "featured": true,
+    "print": {
+      "de": "11 Folgen des Podcasts über JobRad als Softwareunternehmen"
+    }
   },
   {
     "date": "2026-06-16T00:00:00Z",
@@ -83,7 +92,10 @@
   {
     "date": "2017-01-01T00:00:00Z",
     "source": "codecentric AG, Solingen",
-    "title": "React/Redux Workshop"
+    "title": "React/Redux Workshop",
+    "print": {
+      "de": "React.js/Redux Schulung"
+    }
   },
   {
     "date": "2017-01-01T00:00:00Z",

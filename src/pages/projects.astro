@@ -13,7 +13,8 @@ const projects = currentFirst(projectCollection.flatMap(c => c.data));
 <PageLayout frontmatter={{ title: "Projects", activeNav: "projects" }}>
   <p>
     Most of the time, I have been working as a consultant, and for many
-    different clients. Maybe you are interested in a more finegrained breakdown.
+    different clients. Maybe you are interested in a more fine-grained
+    breakdown.
   </p>
   <ul class="">
     {projects.map(p => <li class="md:grid-cols-2 grid grid-cols-1 pt-2 pb-1">

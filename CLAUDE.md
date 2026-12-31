@@ -26,6 +26,9 @@ npm run test:e2e                     # Run Playwright E2E tests (screenshot comp
 npm run test:e2e:container           # Run them in the CI container, including screenshots (podman or docker)
 npm run test:e2e:update-screenshots  # Regenerate screenshot baselines in the CI container
 
+# CV PDFs
+npm run cv:pdf                       # Regenerate public/cv/CV_HGP_<LANG>.pdf from the content collections
+
 # Other
 npm run sync             # Generate TypeScript types for Astro modules
 ```
@@ -42,6 +45,7 @@ The site uses Astro Content Collections (defined in `src/content.config.ts`, eac
 - **publications**: JSON array of publications with date, source, title, link
 - **certifications**: JSON array of certifications
 - **projects**: JSON array of project items with date ranges, roles, and buzzwords
+- **cv**: Texts only the CV PDFs use (labels, personal details, about me), one file per language
 
 All collection data lives in `src/content/[collection-name]/` directories, one JSON file per collection. The career and projects pages list current entries (no `to` date) first via `src/utils/currentFirst.ts`; otherwise entries keep their file order. Read it with `getCollection(...)` / `getEntry(...)`; the entry id is the file name without extension.
 
@@ -84,6 +88,15 @@ The build command (`npm run build`) runs two steps:
 2. `astro build` - Build to `./dist/` (HTML is compressed via `compressHTML`, CSS/JS minified by Vite)
 
 Images shown on pages live in `src/assets/` and are rendered with `<Picture>`/`<Image>` from `astro:assets`, which generates resized AVIF/WebP variants at build time. Files in `public/` are served as-is (only use it for files that need a fixed URL, e.g. favicons, the OG image, the CV PDFs).
+
+### CV PDFs
+
+`npm run cv:pdf` (`scripts/generate-cv-pdfs.mjs`) builds the site with an extra `/print/[lang]` route from `src/print/cv.astro` and prints it with Playwright's Chromium to `public/cv/CV_HGP_<LANG>.pdf`, one PDF per file in `src/content/cv/`. The route is not in `src/pages/` so that it never gets deployed. The PDFs are committed; after changing content, run the script or the **Update CV PDFs** workflow on the PR branch.
+
+- Career entries need a `print.<lang>` text, projects a `print.de` with `branch` and `description`; the script fails if one is missing. Publications can have a translated title in `print.de`.
+- Roles, buzzwords, company names and publication sources are translated by the `translations` in `src/content/cv/de.json`, keyed by the English text. A term without an entry stays English; an entry that matches nothing fails the script.
+- `printOnly` in the certifications and buzzwords JSON marks entries that only the PDFs show.
+- `signedAt` in `src/content/cv/<lang>.json` is the date above the signature; update it by hand.
 
 ### Testing
 

@@ -1,0 +1,68 @@
+{
+  "title": "Lead Product Engineer",
+  "tags": ["Next.js", "React.js", "TypeScript", "Testing", "AWS", "Kotlin"],
+  "details": [
+    {
+      "label": "Date of birth",
+      "lines": ["24.04.1978"]
+    },
+    {
+      "label": "Nationality",
+      "lines": ["German"]
+    },
+    {
+      "label": "City",
+      "lines": ["Düsseldorf"]
+    },
+    {
+      "label": "Spoken languages",
+      "lines": [
+        "German (native)",
+        "English (fluent)",
+        "Japanese (beginner)",
+        "Italian (beginner)",
+        "Spanish (beginner)",
+        "French (beginner)"
+      ]
+    },
+    {
+      "label": "Email",
+      "lines": [
+        "[holger@grosse-plankermann.com](mailto:holger@grosse-plankermann.com)"
+      ]
+    },
+    {
+      "label": "Linkedin",
+      "lines": [
+        "[https://www.linkedin.com/in/holgergp/](https://www.linkedin.com/in/holgergp/)"
+      ]
+    },
+    {
+      "label": "Mastodon",
+      "lines": [
+        "[https://chaos.social/@holgergp](https://chaos.social/@holgergp)"
+      ]
+    },
+    {
+      "label": "Github",
+      "lines": ["[https://github.com/holgergp](https://github.com/holgergp)"]
+    }
+  ],
+  "about": [
+    "I love to develop great software. Frontend and cloud environments are my sweet spots most of the time!\nBut tech-lingo is just one part of me: I find joy in the human side of development. Helping others get better at what they do!\nListening, communicating, mentoring, organising meetups and events and of course sharing the things I learned along my way.\nAnd with all of that: I enjoy learning from that and grow with it.",
+    "Apart from that I like podcasting and doing youtube stuff. I weigh my beans for a decent espresso in the morning, I love to cook and nerd about fancy asian spices. I favour guitars in music and try to play as well. I enjoy boardgames (with Terraforming Mars being my favourite)."
+  ],
+  "signedAt": "Düsseldorf, December 2026",
+  "labels": {
+    "details": "Personal Details",
+    "about": "About me",
+    "career": "Career",
+    "buzzwords": "Buzzwords",
+    "publications": "Publications",
+    "certifications": "Certifications and workshops (excerpt)",
+    "projects": "Projects",
+    "today": "today",
+    "ongoing": "Ongoing",
+    "with": "With"
+  }
+}

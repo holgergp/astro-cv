@@ -4,21 +4,33 @@
     "company": "Raya Diagnostics",
     "role": "Software Engineer",
     "description": "Helping to improve teleradiology, and with it, access to medical care. I bring my experience in frontend development, architecture and mentoring to the team, and help shape how we learn, share knowledge and grow our engineering culture.",
-    "link": "https://www.raya-diagnostics.com"
+    "link": "https://www.raya-diagnostics.com",
+    "print": {
+      "en": "Software Engineer @[Raya Diagnostics](https://www.raya-diagnostics.com): Helping to improve teleradiology, and with it, access to medical care",
+      "de": "Software Engineer bei Raya Diagnostics: Die Teleradiologie verbessern und damit den Zugang zu medizinischer Versorgung"
+    }
   },
   {
     "from": "2020-01-01T00:00:00Z",
     "company": "Papperlapapp - Spaß mit Klammern (Youtube Channel)",
     "role": "Content Creation",
-    "description": "To this day, we do a small Youtube channel in german language, dedicated to all shapes and colours of frontend development.",
-    "link": "https://papperlapapp.dev"
+    "description": "To this day, we do a small Youtube channel in German, dedicated to all shapes and colours of frontend development.",
+    "link": "https://papperlapapp.dev",
+    "print": {
+      "en": "Youtube Channel Papperlapapp - Spaß mit Klammern ([https://papperlapapp.dev](https://papperlapapp.dev))",
+      "de": "Youtube Kanal Papperlapapp - Spaß mit Klammern ([https://papperlapapp.dev](https://papperlapapp.dev))"
+    }
   },
   {
     "from": "2016-10-01T00:00:00Z",
     "company": "@autoweird.fm",
     "role": "Podcaster",
     "description": "To this day, we are making podcast episodes dealing with our journey in software development: Software crafting, agility, softskills, and everything and nothing.",
-    "link": "https://autoweird.fm"
+    "link": "https://autoweird.fm",
+    "print": {
+      "en": "Podcaster @autoweird.fm ([https://autoweird.fm/](https://autoweird.fm/))",
+      "de": "Podcaster bei @autoweird.fm ([https://autoweird.fm/](https://autoweird.fm/))"
+    }
   },
   {
     "from": "2024-10-01T00:00:00Z",
@@ -26,7 +38,11 @@
     "company": "JobRad",
     "role": "Senior Frontend Engineer",
     "description": "Built and owned core B2C products at Europe's leading company bike leasing platform, including the JobRad Rechner (2,000+ daily users) and the JobRad Preis Widget (60,000+ daily calls). Worked with agentic engineering and spec-driven development, joined the Developer Experience group, co-organized the Community of Practice Engineering and mentored new teammates.",
-    "link": "https://jobrad.org"
+    "link": "https://jobrad.org",
+    "print": {
+      "en": "Senior Frontend Engineer @[JobRad](https://jobrad.org): Built and owned core B2C products at Europe's leading company bike leasing platform, including the JobRad Rechner (2,000+ daily users) and the JobRad Preis Widget (60,000+ daily calls)",
+      "de": "Senior Frontend Engineer bei JobRad: Entwicklung und Verantwortung zentraler B2C-Produkte bei Europas führender Dienstrad-Leasing-Plattform, darunter der JobRad Rechner (über 2.000 Nutzer:innen täglich) und das JobRad Preis Widget (über 60.000 Aufrufe täglich)"
+    }
   },
   {
     "from": "2025-01-01T00:00:00Z",
@@ -34,15 +50,23 @@
     "company": "Increase Cycle Time - Der JobRad®-Development-Podcast",
     "role": "Podcast Host",
     "description": "Founded, organized and moderated a podcast on software development, agility, organization and motivation at JobRad, often joined by guests.",
-    "link": "https://jobrad-increase-cycle-time.podigee.io/"
+    "link": "https://jobrad-increase-cycle-time.podigee.io/",
+    "print": {
+      "en": "Founder and host of the JobRad tech podcast: Increase Cycle Time ([https://jobrad-increase-cycle-time.podigee.io/](https://jobrad-increase-cycle-time.podigee.io/))",
+      "de": "Gründer und Host des JobRad Tech-Podcasts: Increase Cycle Time ([https://jobrad-increase-cycle-time.podigee.io/](https://jobrad-increase-cycle-time.podigee.io/))"
+    }
   },
   {
     "from": "2023-07-01T00:00:00Z",
     "to": "2024-03-01T00:00:00Z",
     "company": "Dash0",
     "role": "Senior Product Engineer | Lead Frontend Engineer",
-    "description": "Developing an observability solution with a focus on open-telemtery",
-    "link": "https://dash0.com"
+    "description": "Developing an observability solution with a focus on OpenTelemetry",
+    "link": "https://dash0.com",
+    "print": {
+      "en": "Senior Product Engineer | Lead Frontend Engineer @[Dash0](https://dash0.com): Developing an observability solution with a focus on OpenTelemetry",
+      "de": "Senior Product Engineer | Lead Frontend Engineer bei Dash0: Entwicklung einer Observability Lösung mit Fokus auf OpenTelemetry"
+    }
   },
   {
     "from": "2015-10-01T00:00:00Z",
@@ -50,15 +74,23 @@
     "company": "codecentric AG",
     "role": "Senior Developer | Senior IT Consultant",
     "description": "Developing software for clients from the fields of e-commerce, insurances, retail or the public sector",
-    "link": "https://codecentric.de"
+    "link": "https://codecentric.de",
+    "print": {
+      "en": "Senior Developer | Senior IT Consultant @[codecentric AG](https://codecentric.de): Developing software for clients from the fields of e-commerce, insurances, retail or the public sector",
+      "de": "Senior Developer | Senior IT Consultant bei der codecentric AG"
+    }
   },
   {
     "from": "2020-01-01T00:00:00Z",
     "to": "2023-06-30T00:00:00Z",
     "company": "codecentric AG",
     "role": "Organizing and leading a JavaScript community",
-    "description": "I organized and led an JavaScript community within codecentric; with meetups, conferences and various events",
-    "link": "https://codecentric.de"
+    "description": "I organized and led a JavaScript community within codecentric; with meetups, conferences and various events",
+    "link": "https://codecentric.de",
+    "print": {
+      "en": "Organising and leading a JavaScript community within codecentric AG: Meetups, online Open Spaces and its own conference ([https://www.youtube.com/watch?v=klObSP1gG9E](https://www.youtube.com/watch?v=klObSP1gG9E))",
+      "de": "Co-Leitung und Organisation einer JavaScript Community innerhalb der codecentric AG: Online Open Spaces und eigene Konferenz ([https://www.youtube.com/watch?v=klObSP1gG9E](https://www.youtube.com/watch?v=klObSP1gG9E))"
+    }
   },
   {
     "from": "2006-06-01T00:00:00Z",
@@ -66,15 +98,23 @@
     "company": "iks GmbH",
     "role": "IT Consultant | Head of competence center for software engineering",
     "description": "Developing software for clients from the fields of finance, insurances, logistics ...",
-    "link": "https://iks-gmbh.com"
+    "link": "https://iks-gmbh.com",
+    "print": {
+      "en": "IT Consultant | Head of competence center for software engineering @[iks GmbH](https://iks-gmbh.com) in Hilden: Developing software for clients from the fields of finance, insurances and logistics",
+      "de": "IT-Berater und Leiter Kompetenzbereich Softwaretechnik bei der iks GmbH in Hilden"
+    }
   },
   {
     "from": "2002-01-01T00:00:00Z",
     "to": "2006-01-01T00:00:00Z",
-    "company": "Chair of Processcontrol-Engineering (ACPLT)",
+    "company": "Chair of Process Control Engineering (ACPLT)",
     "role": "Software Developer",
     "description": "Student assistant developing browser based tools for process control engineering",
-    "link": "https://www.iat.rwth-aachen.de/go/id/eety/"
+    "link": "https://www.iat.rwth-aachen.de/go/id/eety/",
+    "print": {
+      "en": "Developer @[Chair of Process Control Engineering (ACPLT)](https://www.iat.rwth-aachen.de/go/id/eety/): Developing browser based tools for process control engineering",
+      "de": "Softwareentwickler am Lehrstuhl für Prozessleittechnik der RWTH Aachen"
+    }
   },
   {
     "from": "1998-10-01T00:00:00Z",
@@ -82,6 +122,10 @@
     "company": "RWTH Aachen",
     "role": "Student",
     "description": "Studying computer science",
-    "link": "https://www.rwth-aachen.de"
+    "link": "https://www.rwth-aachen.de",
+    "print": {
+      "en": "Studying computer science @[RWTH Aachen](https://www.rwth-aachen.de)\nGraduation with diploma",
+      "de": "Studium der Informatik an der RWTH Aachen, Abschluss mit Diplom"
+    }
   }
 ]
